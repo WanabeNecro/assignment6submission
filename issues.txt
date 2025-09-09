@@ -1,0 +1,34 @@
+main.h line 1: missing header include guards. Fix: add Rule 2-style guards.
+main.h line 1: missing stdio include for FILE type. Fix: add #include <stdio.h>.
+main.h line 2: prototypes include parameter names. Fix: per Rule 18, omit names.
+
+main.c line 10: single-line comment style inconsistent. Fix: convert to multi-line header comment or be consistent per Rule 8/9.
+main.c line 11: function declaration style. Fix: return type on its own line and brace on next line per Rule 13.
+main.c lines 15-18: function header comment grammar/format. Fix: multi-line comment format per Rule 9/10.
+main.c line 25: variables 'type' and 'filename' should be const. Fix: make pointers const.
+main.c line 34: exit(0) used for error. Fix: use non-zero per Rule 20.
+main.c lines 47-49: space style inside function calls inconsistent. Fix: no extra spaces per Rule 14.
+main.c lines 64-75: for/if brace placement inconsistent. Fix: braces on same lines per Rule 14.
+main.c line 70: use of 0 for string terminator. Fix: use '\0' per Rule 3.
+main.c switch at line 76: missing default for base64 case. Fix: add default per Rule 15.
+main.c end: redundant comment "Exit 0 on success." Fix: remove obvious comment per Rule 20.
+
+uu.c line 38: includes <memory.h>. Fix: use <string.h> (portability) per common C practice.
+uu.c line 54: use of 'register' specifier. Fix: remove per Rule 21.
+uu.c line 92-99: duplicate ferror() block. Fix: remove duplicate block.
+uu.c line 132: spacing inside if condition "if ( buf[0] != '~' )". Fix: remove inner spaces per Rule 14.
+uu.c lines 168/202: sizeof spacing inconsistent (sizeof(buf)). Fix: use space after sizeof per style.
+uu.c: comment grammar typos. Fix: adjust wording per Rule 10.
+
+base64.c line 39: base64_chars should be const. Fix: make 'static const char'.
+base64.c line 43: function name 'pos' should be mixed case. Fix: rename to Pos per Rule 6.
+base64.c lines 43-51: pointer type for iterating string should be const char*. Fix accordingly.
+base64.c line 55: comment typos "chunck". Fix spelling per Rule 10.
+base64.c line 62: 'c' should be unsigned to avoid UB in shifts. Fix: use unsigned int and shifts with << instead of *=256.
+base64.c line 95: NUL terminator should be '\0'. Fix accordingly per Rule 3.
+base64.c line 105: parameter name 'TokenString' violates variable naming Rule 5. Fix: use lowercase with underscores (token_string) or keep but note style.
+base64.c line 120: unchecked pos() return; could be -1. Fix: validate and error out.
+base64.c line 139: missing NULL check after malloc. Fix: add check and return NULL.
+base64.c line 146: on decode error returns 0 (NULL) without freeing. Fix: free then return NULL.
+base64.c: decoded buffer lacks NUL termination before return. Fix: add *q='\0'.
+
